@@ -1,0 +1,21 @@
+{
+  "name": "3ta",
+  "version": "1.0.0",
+  "description": "Search 2,393 curated global ultra-luxury hotels with live Sabre GDS rates, 3TA Privileges, stackable loyalty + 3 COIN rewards, and 3TA Private Aviation charters & empty legs.",
+  "author": {
+    "name": "3TA Tourism Management Limited",
+    "url": "https://3ta.info"
+  },
+  "homepage": "https://3ta.info/ai/",
+  "repository": "https://github.com/3ta-mcp/3ta-mcp",
+  "license": "MIT",
+  "keywords": [
+    "3ta",
+    "luxury-hotels",
+    "travel",
+    "sabre",
+    "private-aviation",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}
