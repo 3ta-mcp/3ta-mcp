@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "info.3ta/hotels",
+  "title": "3TA — Luxury Hotels & Private Aviation",
+  "description": "Search 2,393 curated global ultra-luxury hotels with live Sabre GDS rates, 3TA Privileges, stackable loyalty + 3 COIN rewards, booking drafts, and private jet charters. Travellers always confirm and enter cards on 3ta.info.",
+  "websiteUrl": "https://3ta.info/ai/",
+  "repository": {
+    "url": "https://github.com/3ta-mcp/3ta-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.3ta.info/mcp"
+    }
+  ]
+}
