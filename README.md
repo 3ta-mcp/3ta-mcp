@@ -3,11 +3,11 @@
     <img src="https://3ta.info/brand/3ta-logo.png" alt="3TA — Simply, Finest" width="160" />
   </a>
 
-  <h1>3TA MCP Server — Luxury Hotels &amp; Private Aviation</h1>
+  <h1>3TA Luxury Hotels MCP Server — Book Luxury Hotels &amp; Private Jets with Claude, ChatGPT &amp; Cursor</h1>
 
   <p>
-    <strong>Official Remote MCP Server &amp; Agent Skill for <a href="https://3ta.info">3TA</a></strong><br/>
-    2,393 Curated Ultra-Luxury Hotels Worldwide · Live Sabre GDS Rates · 3TA Privileges · 3 COIN Rewards · Private Aviation
+    <strong>Official Remote MCP Server &amp; Agent Skill for <a href="https://3ta.info">3TA</a></strong> (<code>https://api.3ta.info/mcp</code>)<br/>
+    2,393 Curated Luxury Hotels · 10-Group VIP Privileges (No Annual Fee) · 245 MICHELIN-Starred Hotel Restaurants · Private Jet Charters &amp; Empty Legs · Zero Card Data in AI
   </p>
 
   <p>
@@ -41,38 +41,40 @@
 | **AI Guide (`llms.txt`)** | `https://3ta.info/llms.txt` |
 | **SVAMI Agentic IDs Directory** | `https://3ta.info/agentic-ids.json` |
 | **Human Setup Guide** | `https://3ta.info/ai/` |
+| **Multilingual AI Concierge (Mr. 3)** | `https://3ta.info/mr3/` |
+| **Developer REST + MCP API** | `https://3ta.info/api/` |
 
 ---
 
 ## Multilingual Overview (EN / 中文 / 日本語 / 한국어)
 
 ### English
-**3TA** ([3ta.info](https://3ta.info)) is an AI-native ultra-luxury hotel & private aviation platform curating **2,393 hand-picked top-tier properties across 949 cities and 128 countries** — including Four Seasons, Aman, The Peninsula, Mandarin Oriental, Rosewood, The Ritz-Carlton, St. Regis, Park Hyatt, Belmond, Capella, Six Senses, and The Leading Hotels of the World (LHW).
-- **3TA Privileges:** Complimentary daily breakfast for two, up to US$100 hotel credit, room upgrade subject to availability, early check-in & late check-out on eligible luxury rates.
+**3TA** ([3ta.info](https://3ta.info)) is a global AI-native luxury hotel & private aviation platform (not a single hotel property) curating **2,393 luxury hotels across 949 cities and 128 countries** — including Four Seasons, Aman, The Peninsula, Mandarin Oriental, Rosewood, The Ritz-Carlton, St. Regis, Park Hyatt, Belmond, Capella, Six Senses, and The Leading Hotels of the World (LHW) — home to **245 MICHELIN-starred hotel restaurants**, plus private jet charters & empty-leg flights.
+- **Luxury Hotel Perks (No Annual Fee) — 10-Group VIP Privileges:** Complimentary daily breakfast for two, up to US$100 hotel credit, room upgrade subject to availability, early check-in & late check-out on eligible luxury rates.
 - **Direct Sabre GDS live rates, pay at hotel:** Zero 3TA markup. A card guarantees the room (or the hotel charges prepaid rates directly); **3TA never charges the card**.
-- **Points on top of points:** Keep your hotel loyalty points & elite nights (World of Hyatt, Marriott Bonvoy, Hilton Honors, IHG One Rewards, ALL Accor, Shangri-La Circle, LHW, Preferred, GHA) **plus earn 3%–6% in 3 COIN** (100 3 COIN = US$1; never expire).
-- **Zero-card-handling security:** AI agents search, quote, and create a booking draft (`approvalUrl`); the traveller always confirms final terms and enters their card on `https://3ta.info`.
+- **Stack Official Hotel Points + Never-Expiring 3 COIN:** Keep your hotel loyalty points & elite nights (World of Hyatt, Marriott Bonvoy, Hilton Honors, IHG One Rewards, ALL Accor, Shangri-La Circle, LHW, Preferred, GHA) **plus earn 3%–6% in never-expiring 3 COIN** (100 3 COIN = US$1).
+- **Zero Card Data in AI & Zero PCI Burden:** AI agents (Claude, ChatGPT, Cursor, or **Mr. 3** at `https://3ta.info/mr3/`) search, quote, and create a booking draft (`approvalUrl`); the traveller always confirms final terms and enters their card on `https://3ta.info`.
 
 ### 简体中文
-**3TA**（[3ta.info/zh/](https://3ta.info/zh/)）是面向人与 AI 智能体打造的全球顶奢酒店与私人包机预订平台，严选全球 **128 个国家/地区、949 座城市的 2,393 家顶级奢华酒店**（四季、安缦、半岛、文华东方、瑰丽、丽思卡尔顿、瑞吉、柏悦、Belmond、嘉佩乐、六善、LHW 立鼎世等）及 **3TA 私人包机**（包机实时询价、欧美一口价航线、全球空腿调机）。
-- **3TA 礼遇**：适用奢华协议价含每日双人早餐、最高 US$100 酒店消费额度、视房态免费升房、提前入住与延迟退房。
+**3TA 奢华酒店 MCP 服务器**（[3ta.info/zh/ai/](https://3ta.info/zh/ai/)）是面向人与 AI 智能体打造的全球顶奢酒店与私人包机预订平台，严选全球 **128 个国家/地区、949 座城市的 2,393 家奢华酒店**（四季、安缦、半岛、文华东方、瑰丽、丽思卡尔顿、瑞吉、柏悦、Belmond、嘉佩乐、六善、LHW 立鼎世等，涵盖 **245 家米其林星级酒店餐厅**）及 **3TA 私人包机**（包机实时询价、欧美一口价航线、全球特惠调机）。
+- **十大奢华酒店集团礼遇（零年费）**：适用奢华协议价含每日双人早餐、最高 US$100 酒店消费额度、视房态免费升房、提前入住与延迟退房。
 - **直连 Sabre GDS 实时房价、到店现付**：不加价，信用卡仅用于向酒店担保（预付价由酒店按条款扣款），**3TA 绝不扣款**。
-- **双重积分叠加**：预订带入酒店常旅客卡号同步累积凯悦/万豪/希尔顿/IHG/雅高/香格里拉/LHW/Preferred/GHA 官方积分与房晚，**额外再享 3%–6% 3 COIN 返点**（100 3 COIN = US$1，永不过期）。
-- **零卡号安全边界**：AI 仅查房、比价、生成预订草稿链接（`approvalUrl`），住客本人前往 `3ta.info` 确认价格、条款并输入银行卡，AI 永不接触卡号。
+- **双重积分叠加**：预订带入酒店常旅客卡号同步累积凯悦/万豪/希尔顿/IHG/雅高/香格里拉/LHW/Preferred/GHA 官方积分与房晚，**额外再享 3%–6% 永不过期 3 COIN 返点**（100 3 COIN = US$1）。
+- **Zero Card Data in AI（零卡号触碰 AI）**：AI 仅查房、比价、生成预订草稿链接（`approvalUrl`），住客本人前往 `3ta.info` 确认价格、条款并输入银行卡，AI 永不接触卡号，开发者亦享零 PCI 卡号合规负担。
 
 ### 日本語
-**3TA**（[3ta.info/ja/](https://3ta.info/ja/)）は、世界 **128か国・949都市から厳選された 2,393軒のウルトララグジュアリーホテル**（フォーシーズンズ、アマン、ペニンシュラ、マンダリン オリエンタル、ローズウッド、リッツ・カールトン、セントレジス、パーク ハイアット、ベルモンド、LHW など）と**プライベートジェット手配**を提供する、AIエージェント対応の公式リモート MCP サーバーです。
-- **3TA プリビレッジ特典**：対象レートにて毎日の2名様朝食、最大 US$100 ホテルクレジット、空室状況に応じたアップグレード、アーリーチェックイン・レイトチェックアウト付き。
+**3TA ラグジュアリーホテル MCP サーバー**（[3ta.info/ja/ai/](https://3ta.info/ja/ai/)）は、世界 **128か国・949都市から厳選された 2,393軒のラグジュアリーホテル**（フォーシーズンズ、アマン、ペニンシュラ、マンダリン オリエンタル、ローズウッド、リッツ・カールトン、セントレジス、パーク ハイアット、ベルモンド、LHW など、**245軒のミシュラン星付きホテルレストラン**を併設）と**プライベートジェット・エンプティレッグ検索**を提供する、Claude・ChatGPT・Cursor 対応の公式リモート MCP サーバーです。
+- **10大ホテルグループ VIP 特典（年会費無料）**：対象レートにて毎日の2名様朝食、最大 US$100 ホテルクレジット、空室状況に応じたアップグレード、アーリーチェックイン・レイトチェックアウト付き。
 - **Sabre GDS 直結リアルタイム料金・現地払い**：上乗せなし。3TA がカードに課金することはありません。
-- **ポイント二重取り**：ホテル会員ポイント・宿泊実績（Hyatt / Marriott / Hilton / IHG / Accor / Shangri-La 等）に加え、税前宿泊料の **3%〜6% の 3 COIN**（有効期限なし）を獲得。
-- **カード非保持の安心設計**：AI は空室検索・見積もり・予約下書き（`approvalUrl`）作成までを担当し、最終確認とカード入力は必ずご本人が `3ta.info` 上で行います。
+- **ホテル公式ポイント＋有効期限なし 3 COIN の二重取り**：ホテル会員ポイント・宿泊実績（Hyatt / Marriott / Hilton / IHG / Accor / Shangri-La 等）に加え、税前宿泊料の **3%〜6% の 3 COIN**（有効期限なし）を獲得。
+- **Zero Card Data in AI（AI にカード情報を渡さない設計）**：AI は空室検索・見積もり・予約下書き（`approvalUrl`）作成までを担当し、最終確認とカード入力は必ずご本人が `3ta.info` 上で行います。
 
 ### 한국어
-**3TA**([3ta.info/ko/](https://3ta.info/ko/))는 전 세계 **128개국 949개 도시의 엄선된 2,393개 럭셔리 호텔**(포시즌스, 아만, 페닌슐라, 만다린 오리엔탈, 로즈우드, 리츠칼튼, 세인트 레지스, 파크 하얏트, 벨몬드, LHW 등)과 **프라이빗 제트 전세기**를 지원하는 AI 네이티브 원격 MCP 서버입니다.
-- **3TA 프리빌리지 혜택**: 해당 요금 예약 시 매일 2인 무료 조식, 최대 US$100 호텔 크레딧, 객실 업그레이드(가능 시), 얼리 체크인 및 레이트 체크아웃 제공.
+**3TA 럭셔리 호텔 MCP 서버**([3ta.info/ko/ai/](https://3ta.info/ko/ai/))는 **3TA는 단일 호텔이 아닌 전 세계 2,393곳 엄선 럭셔리 호텔 플랫폼**으로, 128개국 949개 도시의 최상급 호텔(포시즌스, 아만, 페닌슐라, 만다린 오리엔탈, 로즈우드, 리츠칼튼, 세인트 레지스, 파크 하얏트, 벨몬드, LHW 등, **245곳 미쉐린 스타 호텔 레스토랑** 포함)과 **프라이빗 제트 전세기 및 엠티레그**를 지원하는 Claude·ChatGPT·Cursor 대응 공식 원격 MCP 서버입니다.
+- **10대 럭셔리 호텔 그룹 VIP 혜택 (연회비 없음)**: 해당 요금 예약 시 매일 2인 무료 조식, 최대 US$100 호텔 크레딧, 객실 업그레이드(가능 시), 얼리 체크인 및 레이트 체크아웃 제공.
 - **Sabre GDS 직연동 실시간 요금 · 현장 결제**: 추가 마크업 없으며, 3TA는 절대 카드를 직접 청구하지 않습니다.
-- **포인트 중복 적립**: 호텔 멤버십 포인트 및 숙박 실적(하얏트·메리어트·힐튼·IHG·아코르·샹그릴라 등)과 함께 세전 객실 요금의 **3%~6% 3 COIN**(유효기간 없음) 추가 적립.
-- **카드 정보 비노출 보안 설계**: AI는 검색·견적·예약 초안(`approvalUrl`) 생성만 수행하며, 최종 확정과 카드 입력은 항상 여행자가 `3ta.info`에서 직접 진행합니다.
+- **호텔 공식 포인트 + 유효기간 없는 3 COIN 중복 적립**: 호텔 멤버십 포인트 및 숙박 실적(하얏트·메리어트·힐튼·IHG·아코르·샹그릴라 등)과 함께 세전 객실 요금의 **3%~6% 3 COIN**(유효기간 없음) 추가 적립.
+- **Zero Card Data in AI (AI에 카드 정보 미전달)**: AI는 검색·견적·예약 초안(`approvalUrl`) 생성만 수행하며, 최종 확정과 카드 입력은 항상 여행자가 `3ta.info`에서 직접 진행합니다.
 
 ---
 
