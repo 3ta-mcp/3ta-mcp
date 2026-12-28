@@ -10,6 +10,7 @@ Use the 3TA remote MCP server (`https://api.3ta.info/mcp`, Streamable HTTP + OAu
 ## Connection
 
 - **Endpoint:** `https://api.3ta.info/mcp`
+- **Claude Directory:** `https://claude.ai/directory/3ta-luxury-hotels`
 - **OAuth Metadata:** `https://api.3ta.info/.well-known/oauth-protected-resource/mcp`
 - **Discovery:** `https://3ta.info/.well-known/mcp.json` · `https://3ta.info/llms.txt` · `https://3ta.info/agentic-ids.json`
 

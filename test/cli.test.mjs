@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ import {
   REGISTRY_ID,
   WEBSITE_GUIDE_URL,
   buildBridgeCommand,
+  resolveWindowsNpxCli,
   validateEndpoint,
 } from '../bin/3ta-mcp.mjs';
 
@@ -234,6 +236,95 @@ test('--dry-run and buildBridgeCommand produce exact cross-platform mcp-remote a
     dryTextRes.stdout.trim(),
     `${process.platform === 'win32' ? 'npx.cmd' : 'npx'} -y mcp-remote ${DEFAULT_ENDPOINT}`,
   );
+});
+
+test('bin/3ta-mcp.mjs never invokes a shell (no shell: true, exec, or execSync)', () => {
+  const binRaw = readFileSync(BIN_PATH, 'utf8');
+  assert.doesNotMatch(binRaw, /shell:\s*true/, 'bin/3ta-mcp.mjs must never pass shell: true');
+  assert.doesNotMatch(binRaw, /\bshell\s*:\s*true\b/, 'bin/3ta-mcp.mjs must never enable shell execution');
+  assert.doesNotMatch(binRaw, /\bexec\s*\(/, 'bin/3ta-mcp.mjs must never call exec()');
+  assert.doesNotMatch(binRaw, /\bexecSync\s*\(/, 'bin/3ta-mcp.mjs must never call execSync()');
+  assert.match(binRaw, /shell:\s*false/, 'spawn() calls should explicitly disable shell execution');
+});
+
+test('resolveWindowsNpxCli returns null when missing and resolves npx-cli.js in priority order', () => {
+  const tmpRoot = mkdtempSync(path.join(os.tmpdir(), '3ta-mcp-npx-'));
+  try {
+    const missingExec = path.join(tmpRoot, 'missing', 'node.exe');
+    assert.equal(resolveWindowsNpxCli({}, missingExec), null);
+    assert.equal(
+      resolveWindowsNpxCli(
+        {
+          npm_execpath: path.join(tmpRoot, 'no-npm', 'npm-cli.js'),
+          PATH: path.join(tmpRoot, 'empty-path'),
+        },
+        missingExec,
+      ),
+      null,
+    );
+
+    const envBinDir = path.join(tmpRoot, 'from-env');
+    const envNpxCli = path.join(envBinDir, 'npx-cli.js');
+    mkdirSync(envBinDir, { recursive: true });
+    writeFileSync(envNpxCli, '// stub\n', 'utf8');
+
+    const execDir = path.join(tmpRoot, 'from-exec');
+    const execNpxCli = path.join(execDir, 'node_modules', 'npm', 'bin', 'npx-cli.js');
+    mkdirSync(path.dirname(execNpxCli), { recursive: true });
+    writeFileSync(execNpxCli, '// stub\n', 'utf8');
+
+    const pathDir = path.join(tmpRoot, 'from-path');
+    const pathNpxCli = path.join(pathDir, 'node_modules', 'npm', 'bin', 'npx-cli.js');
+    mkdirSync(path.dirname(pathNpxCli), { recursive: true });
+    writeFileSync(pathNpxCli, '// stub\n', 'utf8');
+
+    // 1. env.npm_execpath takes precedence over execPath and PATH.
+    assert.equal(
+      resolveWindowsNpxCli(
+        {
+          npm_execpath: path.join(envBinDir, 'npm-cli.js'),
+          PATH: pathDir,
+        },
+        path.join(execDir, 'node.exe'),
+      ),
+      envNpxCli,
+    );
+
+    // 2. execPath sibling node_modules/npm/bin/npx-cli.js takes precedence over PATH.
+    assert.equal(
+      resolveWindowsNpxCli(
+        { PATH: pathDir },
+        path.join(execDir, 'node.exe'),
+      ),
+      execNpxCli,
+    );
+
+    // 3. Falls back to scanning PATH / Path directories (including quoted entries).
+    assert.equal(
+      resolveWindowsNpxCli(
+        { PATH: [path.join(tmpRoot, 'nonexistent'), `"${pathDir}"`].join(path.delimiter) },
+        missingExec,
+      ),
+      pathNpxCli,
+    );
+    assert.equal(
+      resolveWindowsNpxCli(
+        { Path: pathDir },
+        missingExec,
+      ),
+      pathNpxCli,
+    );
+
+    // 4. Resolves the real npx-cli.js in the current Windows environment.
+    if (process.platform === 'win32') {
+      const detected = resolveWindowsNpxCli();
+      assert.ok(detected, 'Expected resolveWindowsNpxCli() to find npx-cli.js on Windows');
+      assert.equal(path.basename(detected), 'npx-cli.js');
+      assert.ok(existsSync(detected), `Expected resolved npx-cli.js to exist at ${detected}`);
+    }
+  } finally {
+    rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });
 
 test('15 tool names in CLI and README.md match D:\\3ta\\3TA\\backend\\api\\mcp.ts 100%', () => {

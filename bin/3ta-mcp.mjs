@@ -473,19 +473,62 @@ export function parseArgs(argv) {
   return { mode, configTarget, endpoint, json, dryRun, extraArgs };
 }
 
+export function resolveWindowsNpxCli(env = process.env, execPath = process.execPath) {
+  const candidates = [];
+  const seen = new Set();
+  const addCandidate = (filePath) => {
+    if (!filePath) return;
+    const resolved = path.resolve(filePath);
+    if (!seen.has(resolved)) {
+      seen.add(resolved);
+      candidates.push(resolved);
+    }
+  };
+
+  if (typeof env?.npm_execpath === 'string' && env.npm_execpath.trim()) {
+    addCandidate(path.resolve(path.dirname(env.npm_execpath.trim()), 'npx-cli.js'));
+  }
+
+  if (typeof execPath === 'string' && execPath.trim()) {
+    addCandidate(path.join(path.dirname(execPath.trim()), 'node_modules', 'npm', 'bin', 'npx-cli.js'));
+  }
+
+  const pathEnv = env?.PATH || env?.Path || '';
+  if (typeof pathEnv === 'string' && pathEnv) {
+    for (const rawEntry of pathEnv.split(path.delimiter)) {
+      const dir = rawEntry.trim().replace(/^"(.*)"$/, '$1');
+      if (!dir) continue;
+      addCandidate(path.join(dir, 'node_modules', 'npm', 'bin', 'npx-cli.js'));
+    }
+  }
+
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
+  return null;
+}
+
 function launchBridge(endpoint, extraArgs) {
   const spec = buildBridgeCommand(endpoint, extraArgs, process.platform);
   let child;
 
   if (process.platform === 'win32') {
-    const bundledNpxCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npx-cli.js');
-    if (existsSync(bundledNpxCli)) {
-      child = spawn(process.execPath, [bundledNpxCli, ...spec.args], { stdio: 'inherit' });
-    } else {
-      child = spawn(spec.command, spec.args, { stdio: 'inherit', shell: true });
+    const npxCli = resolveWindowsNpxCli();
+    if (!npxCli) {
+      process.stderr.write(
+        `3ta-mcp: could not locate npx-cli.js on Windows.\n` +
+          `Please run directly: npx -y mcp-remote ${spec.endpoint}\n` +
+          `Or connect your MCP client natively using the Streamable HTTP endpoint: ${spec.endpoint}\n`,
+      );
+      process.exit(1);
+      return;
     }
+    child = spawn(process.execPath, [npxCli, ...spec.args], { stdio: 'inherit', shell: false });
   } else {
-    child = spawn(spec.command, spec.args, { stdio: 'inherit' });
+    child = spawn(spec.command, spec.args, { stdio: 'inherit', shell: false });
   }
 
   const forwardSignal = (signal) => {

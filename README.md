@@ -11,6 +11,7 @@
   </p>
 
   <p>
+    <a href="https://claude.ai/directory/3ta-luxury-hotels"><img src="https://img.shields.io/badge/Claude%20Directory-Official%20Connector-d97757?style=flat-square" alt="Official Claude Directory — 3TA Luxury Hotels" /></a>
     <a href="https://www.npmjs.com/package/3ta-mcp"><img src="https://img.shields.io/npm/v/3ta-mcp?style=flat-square&color=cb3837&label=npm" alt="npm 3ta-mcp" /></a>
     <a href="https://3ta.info"><img src="https://img.shields.io/badge/Website-3ta.info-8b1e3f?style=flat-square" alt="Website 3ta.info" /></a>
     <a href="https://api.3ta.info/mcp"><img src="https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20OAuth%202.0-111111?style=flat-square" alt="MCP Streamable HTTP + OAuth 2.0" /></a>
@@ -44,6 +45,7 @@
 | **OAuth 2.0 Discovery** | `https://api.3ta.info/.well-known/oauth-protected-resource/mcp` (RFC 9728, PKCE S256, Dynamic Client Registration) |
 | **OAuth 2.0 Scopes** | `search`, `guests:read`, `bookings:draft`, `bookings:read`, `bookings:cancel_free` (explicit opt-in), `rewards:read` |
 | **npm CLI & Stdio Bridge** | `npx -y 3ta-mcp` · `npx -y 3ta-mcp --config [claude\|cursor\|vscode\|windsurf\|json]` · `--info` · `--tools` |
+| **Claude Directory** | [claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels) (Official Anthropic Claude Directory) |
 | **Official MCP Registry** | `info.3ta/hotels@1.0.0` ([`server.json`](https://github.com/3ta-mcp/3ta-mcp/blob/main/server.json)) |
 | **Website & Setup Guide** | [`https://3ta.info/ai/`](https://3ta.info/ai/) · [`/.well-known/mcp.json`](https://3ta.info/.well-known/mcp.json) · [`/llms.txt`](https://3ta.info/llms.txt) · [`/agentic-ids.json`](https://3ta.info/agentic-ids.json) |
 | **Coverage** | **2,399** curated luxury hotels · **951** cities · **128** countries · **10-group** VIP privileges · **245** MICHELIN-starred hotel restaurants · Private Aviation |
@@ -95,6 +97,7 @@
 - **Direct Sabre GDS live rates, pay at hotel:** Zero 3TA markup. A card guarantees the room (or the hotel charges prepaid rates directly); **3TA never charges the card**.
 - **Stack Official Hotel Points + Never-Expiring 3 COIN:** Keep your hotel loyalty points & elite nights (World of Hyatt, Marriott Bonvoy, Hilton Honors, IHG One Rewards, ALL Accor, Shangri-La Circle, LHW, Preferred, GHA) **plus earn 3%–6% in never-expiring 3 COIN** (100 3 COIN = US$1).
 - **Zero Card Data in AI & Zero PCI Burden:** AI agents (Claude, ChatGPT, Cursor, VS Code, or **Mr. 3** at `https://3ta.info/mr3/`) search, quote, and create a booking draft (`approvalUrl`); the traveller always confirms final terms and enters their card on `https://3ta.info`.
+- **One-Click Install on Claude:** Listed in the official Anthropic Claude Directory ([claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels)), or connect directly via `https://api.3ta.info/mcp` / `npx -y 3ta-mcp`.
 
 ### 简体中文
 **3TA 奢华酒店 MCP 服务器**（[3ta.info/zh/ai/](https://3ta.info/zh/ai/)）是面向人与 AI 智能体打造的全球顶奢酒店与私人包机预订平台，严选全球 **128 个国家/地区、951 座城市的 2,399 家奢华酒店**（四季、安缦、半岛、文华东方、瑰丽、丽思卡尔顿、瑞吉、柏悦、Belmond、嘉佩乐、六善、LHW 立鼎世等，涵盖 **245 家米其林星级酒店餐厅**）及 **3TA 私人包机**（包机实时询价、欧美一口价航线、全球特惠调机）。
@@ -102,6 +105,7 @@
 - **直连 Sabre GDS 实时房价、到店现付**：不加价，信用卡仅用于向酒店担保（预付价由酒店按条款扣款），**3TA 绝不扣款**。
 - **双重积分叠加**：预订带入酒店常旅客卡号同步累积凯悦/万豪/希尔顿/IHG/雅高/香格里拉/LHW/Preferred/GHA 官方积分与房晚，**额外再享 3%–6% 永不过期 3 COIN 返点**（100 3 COIN = US$1）。
 - **Zero Card Data in AI（零卡号触碰 AI）**：AI 仅查房、比价、生成预订草稿链接（`approvalUrl`），住客本人前往 `3ta.info` 确认价格、条款并输入银行卡，AI 永不接触卡号，开发者亦享零 PCI 卡号合规负担。
+- **Anthropic 官方 Claude 目录一键安装**：已正式上架 Claude 官方目录（[claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels)），也可直接接入原生端点 `https://api.3ta.info/mcp` 或使用 `npx -y 3ta-mcp`。
 
 ### 日本語
 **3TA ラグジュアリーホテル MCP サーバー**（[3ta.info/ja/ai/](https://3ta.info/ja/ai/)）は、世界 **128か国・951都市から厳選された 2,399軒のラグジュアリーホテル**（フォーシーズンズ、アマン、ペニンシュラ、マンダリン オリエンタル、ローズウッド、リッツ・カールトン、セントレジス、パーク ハイアット、ベルモンド、LHW など、**245軒のミシュラン星付きホテルレストラン**を併設）と**プライベートジェット・エンプティレッグ検索**を提供する、Claude・ChatGPT・Cursor・VS Code 対応の公式リモート MCP サーバーです。
@@ -109,6 +113,7 @@
 - **Sabre GDS 直結リアルタイム料金・現地払い**：上乗せなし。3TA がカードに課金することはありません。
 - **ホテル公式ポイント＋有効期限なし 3 COIN の二重取り**：ホテル会員ポイント・宿泊実績（Hyatt / Marriott / Hilton / IHG / Accor / Shangri-La 等）に加え、税前宿泊料の **3%〜6% の 3 COIN**（有効期限なし）を獲得。
 - **Zero Card Data in AI（AI にカード情報を渡さない設計）**：AI は空室検索・見積もり・予約下書き（`approvalUrl`）作成までを担当し、最終確認とカード入力は必ずご本人が `3ta.info` 上で行います。
+- **Anthropic 公式 Claude ディレクトリでワンクリック導入**：Claude 公式ディレクトリ（[claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels)）から直接追加できるほか、ネイティブエンドポイント `https://api.3ta.info/mcp` または `npx -y 3ta-mcp` でも接続できます。
 
 ### 한국어
 **3TA 럭셔리 호텔 MCP 서버**([3ta.info/ko/ai/](https://3ta.info/ko/ai/))는 **3TA는 단일 호텔이 아닌 전 세계 2,399곳 엄선 럭셔리 호텔 플랫폼**으로, 128개국 951개 도시의 최상급 호텔(포시즌스, 아만, 페닌슐라, 만다린 오리엔탈, 로즈우드, 리츠칼튼, 세인트 레지스, 파크 하얏트, 벨몬드, LHW 등, **245곳 미쉐린 스타 호텔 레스토랑** 포함)과 **프라이빗 제트 전세기 및 엠티레그**를 지원하는 Claude·ChatGPT·Cursor·VS Code 대응 공식 원격 MCP 서버입니다.
@@ -116,6 +121,7 @@
 - **Sabre GDS 직연동 실시간 요금 · 현장 결제**: 추가 마크업 없으며, 3TA는 절대 카드를 직접 청구하지 않습니다.
 - **호텔 공식 포인트 + 유효기간 없는 3 COIN 중복 적립**: 호텔 멤버십 포인트 및 숙박 실적(하얏트·메리어트·힐튼·IHG·아코르·샹그릴라 등)과 함께 세전 객실 요금의 **3%~6% 3 COIN**(유효기간 없음) 추가 적립.
 - **Zero Card Data in AI (AI에 카드 정보 미전달)**: AI는 검색·견적·예약 초안(`approvalUrl`) 생성만 수행하며, 최종 확정과 카드 입력은 항상 여행자가 `3ta.info`에서 직접 진행합니다.
+- **Anthropic 공식 Claude 디렉토리 원클릭 설치**: 공식 Claude 디렉토리([claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels))에서 바로 연결하거나 네이티브 엔드포인트 `https://api.3ta.info/mcp` 및 `npx -y 3ta-mcp`로 연동할 수 있습니다.
 
 ---
 
@@ -145,12 +151,16 @@ claude mcp add --transport http 3ta https://api.3ta.info/mcp
 ```
 
 ### Claude (claude.ai / Claude Desktop / Mobile)
-**Option 1 — Native Remote MCP (Recommended):** Open **Settings → Connectors → Add custom connector** and paste:
+**Option 1 — Official Anthropic Claude Directory (Recommended — One-Click Install):**
+Install **3TA Luxury Hotels** directly from the official Claude Directory:
+- [https://claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels)
+
+**Option 2 — Native Remote MCP (Custom Connector):** Open **Settings → Connectors → Add custom connector** and paste:
 ```text
 https://api.3ta.info/mcp
 ```
 
-**Option 2 — Claude Desktop (`claude_desktop_config.json` stdio bridge):**
+**Option 3 — Claude Desktop (`claude_desktop_config.json` stdio bridge):**
 ```json
 {
   "mcpServers": {
@@ -219,6 +229,7 @@ Every 3TA hotel carries a permanent **SVAMI Agentic ID** (`AI-XXXXXX`, canonical
 
 ## Agent Skill & Registry Metadata
 
+- Official Claude Directory: [https://claude.ai/directory/3ta-luxury-hotels](https://claude.ai/directory/3ta-luxury-hotels)
 - Agent Skill: [`SKILL.md`](./SKILL.md)
 - MCP Registry Manifest: [`server.json`](https://github.com/3ta-mcp/3ta-mcp/blob/main/server.json) (`info.3ta/hotels@1.0.0`)
 - MCP Config & Grok Plugin: [`.mcp.json`](https://github.com/3ta-mcp/3ta-mcp/blob/main/.mcp.json) · [`.grok-plugin/plugin.json`](https://github.com/3ta-mcp/3ta-mcp/blob/main/.grok-plugin/plugin.json)
