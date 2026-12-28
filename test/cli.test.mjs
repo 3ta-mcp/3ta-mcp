@@ -1,0 +1,304 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import {
+  DEFAULT_ENDPOINT,
+  OAUTH_DISCOVERY_URL,
+  REGISTRY_ID,
+  WEBSITE_GUIDE_URL,
+  buildBridgeCommand,
+  validateEndpoint,
+} from '../bin/3ta-mcp.mjs';
+
+const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(TEST_DIR, '..');
+const BIN_PATH = path.join(REPO_ROOT, 'bin', '3ta-mcp.mjs');
+const PKG = JSON.parse(readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+const BACKEND_MCP_PATH = path.resolve(REPO_ROOT, '..', '3TA', 'backend', 'api', 'mcp.ts');
+
+function runCli(args) {
+  try {
+    const stdout = execFileSync(process.execPath, [BIN_PATH, ...args], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return { status: 0, stdout, stderr: '' };
+  } catch (err) {
+    return {
+      status: err.status ?? 1,
+      stdout: String(err.stdout ?? ''),
+      stderr: String(err.stderr ?? ''),
+    };
+  }
+}
+
+function extractBackendToolNames(mcpTsSource) {
+  const start = mcpTsSource.indexOf('function contractTools(');
+  const end = mcpTsSource.indexOf('const rpcError =', start);
+  assert.ok(start !== -1 && end !== -1, 'Could not locate contractTools() in backend/api/mcp.ts');
+  const body = mcpTsSource.slice(start, end);
+  return [...body.matchAll(/\bname:\s*'([a-z0-9_]+)'\s*,\s*title:/g)].map((m) => m[1]);
+}
+
+function extractReadmeToolNames(readmeSource) {
+  const start = readmeSource.indexOf('## Tools (15)');
+  const end = readmeSource.indexOf('## Multilingual Overview', start);
+  assert.ok(start !== -1 && end !== -1, 'Could not locate Tools (15) section before Multilingual Overview in README.md');
+  const section = readmeSource.slice(start, end);
+  return [...section.matchAll(/^\|\s*`([a-z0-9_]+)`\s*\|/gm)].map((m) => m[1]);
+}
+
+test('bin/3ta-mcp.mjs has POSIX shebang, LF line endings, and zero package dependencies', () => {
+  const binRaw = readFileSync(BIN_PATH, 'utf8');
+  assert.ok(binRaw.startsWith('#!/usr/bin/env node\n'), 'bin script must start with #!/usr/bin/env node\\n');
+  assert.ok(!binRaw.includes('\r'), 'bin script must use LF line endings for macOS/Linux compatibility');
+  assert.equal(PKG.dependencies, undefined, 'package.json must have zero runtime dependencies');
+  assert.equal(PKG.devDependencies, undefined, 'package.json must have zero devDependencies');
+  assert.equal(PKG.name, '3ta-mcp');
+  assert.equal(PKG.license, 'MIT');
+  assert.equal(PKG.type, 'module');
+  assert.deepEqual(PKG.publishConfig, { access: 'public' });
+});
+
+test('--help and -h print clear CLI usage and exit 0', () => {
+  for (const flag of ['--help', '-h']) {
+    const res = runCli([flag]);
+    assert.equal(res.status, 0);
+    assert.match(res.stdout, /npx -y 3ta-mcp/);
+    assert.match(res.stdout, /https:\/\/api\.3ta\.info\/mcp/);
+    assert.match(res.stdout, /--config/);
+    assert.match(res.stdout, /--info/);
+    assert.match(res.stdout, /--tools/);
+    assert.match(res.stdout, /https:\/\/3ta\.info\/ai\//);
+  }
+});
+
+test('--version and -v print package.json version and exit 0', () => {
+  for (const flag of ['--version', '-v']) {
+    const res = runCli([flag]);
+    assert.equal(res.status, 0);
+    assert.equal(res.stdout.trim(), PKG.version);
+  }
+});
+
+test('--info outputs endpoint, OAuth discovery, Registry ID, website guide, and 15 tools (text & JSON)', () => {
+  const textRes = runCli(['--info']);
+  assert.equal(textRes.status, 0);
+  assert.match(textRes.stdout, /https:\/\/api\.3ta\.info\/mcp/);
+  assert.match(textRes.stdout, /https:\/\/api\.3ta\.info\/\.well-known\/oauth-protected-resource\/mcp/);
+  assert.match(textRes.stdout, /info\.3ta\/hotels@1\.0\.0/);
+  assert.match(textRes.stdout, /https:\/\/3ta\.info\/ai\//);
+  assert.match(textRes.stdout, /2,399/);
+  assert.match(textRes.stdout, /951/);
+  assert.match(textRes.stdout, /Tools \(15\)/);
+
+  const jsonRes = runCli(['--info', '--json']);
+  assert.equal(jsonRes.status, 0);
+  const info = JSON.parse(jsonRes.stdout);
+  assert.equal(info.name, '3ta-mcp');
+  assert.equal(info.version, PKG.version);
+  assert.equal(info.endpoint, DEFAULT_ENDPOINT);
+  assert.equal(info.oauthDiscoveryUrl, OAUTH_DISCOVERY_URL);
+  assert.equal(info.registryId, REGISTRY_ID);
+  assert.equal(info.websiteGuideUrl, WEBSITE_GUIDE_URL);
+  assert.equal(info.catalog.hotels, 2399);
+  assert.equal(info.catalog.cities, 951);
+  assert.equal(info.toolCount, 15);
+  assert.equal(info.tools.length, 15);
+});
+
+test('--tools and --tools --json output all 15 tools in 4 capability groups', () => {
+  const textRes = runCli(['--tools']);
+  assert.equal(textRes.status, 0);
+  assert.match(textRes.stdout, /Hotel Discovery & Live GDS Rates \(2\)/);
+  assert.match(textRes.stdout, /Bookings & Trips \(6\)/);
+  assert.match(textRes.stdout, /Member & 3 COIN \(2\)/);
+  assert.match(textRes.stdout, /Private Aviation \(5\)/);
+
+  const jsonRes = runCli(['--tools', '--json']);
+  assert.equal(jsonRes.status, 0);
+  const data = JSON.parse(jsonRes.stdout);
+  assert.equal(data.endpoint, DEFAULT_ENDPOINT);
+  assert.equal(data.oauthDiscoveryUrl, OAUTH_DISCOVERY_URL);
+  assert.equal(data.registryId, REGISTRY_ID);
+  assert.equal(data.websiteGuideUrl, WEBSITE_GUIDE_URL);
+  assert.equal(data.toolCount, 15);
+  assert.equal(data.groups.length, 4);
+  assert.equal(data.tools.length, 15);
+});
+
+test('--config outputs valid paste-ready JSON for claude, cursor, vscode, windsurf, json, and default', () => {
+  const claudeRes = runCli(['--config', 'claude']);
+  assert.equal(claudeRes.status, 0);
+  const claude = JSON.parse(claudeRes.stdout);
+  assert.equal(claude.nativeRemote.url, DEFAULT_ENDPOINT);
+  assert.match(claude.nativeRemote.claudeCode, /claude mcp add --transport http 3ta https:\/\/api\.3ta\.info\/mcp/);
+  assert.equal(claude.desktopBridge.mcpServers['3ta'].command, 'npx');
+  assert.deepEqual(claude.desktopBridge.mcpServers['3ta'].args, ['-y', '3ta-mcp']);
+
+  const claudeCustomRes = runCli(['--config', 'claude', '--endpoint', 'https://api-cert.3ta.info/mcp']);
+  assert.equal(claudeCustomRes.status, 0);
+  const claudeCustom = JSON.parse(claudeCustomRes.stdout);
+  assert.equal(claudeCustom.nativeRemote.url, 'https://api-cert.3ta.info/mcp');
+  assert.deepEqual(claudeCustom.desktopBridge.mcpServers['3ta'].args, [
+    '-y',
+    '3ta-mcp',
+    '--endpoint',
+    'https://api-cert.3ta.info/mcp',
+  ]);
+
+  const cursorRes = runCli(['--config', 'cursor']);
+  assert.equal(cursorRes.status, 0);
+  const cursor = JSON.parse(cursorRes.stdout);
+  assert.equal(cursor.mcpServers['3ta'].url, DEFAULT_ENDPOINT);
+
+  const vscodeRes = runCli(['--config', 'vscode']);
+  assert.equal(vscodeRes.status, 0);
+  const vscode = JSON.parse(vscodeRes.stdout);
+  assert.equal(vscode.servers['3ta'].type, 'http');
+  assert.equal(vscode.servers['3ta'].url, DEFAULT_ENDPOINT);
+
+  const windsurfRes = runCli(['--config', 'windsurf']);
+  assert.equal(windsurfRes.status, 0);
+  const windsurf = JSON.parse(windsurfRes.stdout);
+  assert.equal(windsurf.mcpServers['3ta'].serverUrl, DEFAULT_ENDPOINT);
+
+  for (const args of [['--config', 'json'], ['--config']]) {
+    const res = runCli(args);
+    assert.equal(res.status, 0);
+    const parsed = JSON.parse(res.stdout);
+    assert.equal(parsed.mcpServers['3ta'].url, DEFAULT_ENDPOINT);
+  }
+
+  const badRes = runCli(['--config', 'unknown-client']);
+  assert.notEqual(badRes.status, 0);
+  assert.match(badRes.stderr, /Unknown --config target/);
+});
+
+test('--endpoint rejects non-HTTPS, credentialed, malformed, and missing URLs', () => {
+  const badUrls = [
+    'http://evil.example',
+    'http://api.3ta.info/mcp',
+    'http://localhost:8787/mcp',
+    'file:///etc/passwd',
+    'javascript:alert(1)',
+    'https://user:pass@api.3ta.info/mcp',
+    'not-a-url',
+  ];
+
+  for (const bad of badUrls) {
+    assert.throws(() => validateEndpoint(bad));
+    const res = runCli(['--endpoint', bad, '--dry-run']);
+    assert.notEqual(res.status, 0, `Expected non-zero exit for --endpoint ${bad}`);
+    assert.match(res.stderr, /3ta-mcp:/);
+  }
+
+  const missingRes = runCli(['--endpoint']);
+  assert.notEqual(missingRes.status, 0);
+  assert.match(missingRes.stderr, /Missing value for --endpoint/);
+});
+
+test('--dry-run and buildBridgeCommand produce exact cross-platform mcp-remote arguments', () => {
+  const winSpec = buildBridgeCommand(DEFAULT_ENDPOINT, ['--transport', 'http-only'], 'win32');
+  assert.equal(winSpec.command, 'npx.cmd');
+  assert.deepEqual(winSpec.args, ['-y', 'mcp-remote', DEFAULT_ENDPOINT, '--transport', 'http-only']);
+
+  const posixSpec = buildBridgeCommand('https://api-cert.3ta.info/mcp', ['--debug'], 'darwin');
+  assert.equal(posixSpec.command, 'npx');
+  assert.deepEqual(posixSpec.args, ['-y', 'mcp-remote', 'https://api-cert.3ta.info/mcp', '--debug']);
+
+  const dryJsonRes = runCli([
+    'connect',
+    '--endpoint',
+    'https://api.3ta.info/mcp',
+    '--dry-run',
+    '--json',
+    '--',
+    '--transport',
+    'http-only',
+  ]);
+  assert.equal(dryJsonRes.status, 0);
+  const dry = JSON.parse(dryJsonRes.stdout);
+  assert.equal(dry.mode, 'bridge');
+  assert.equal(dry.command, process.platform === 'win32' ? 'npx.cmd' : 'npx');
+  assert.deepEqual(dry.args, ['-y', 'mcp-remote', DEFAULT_ENDPOINT, '--transport', 'http-only']);
+
+  const dryTextRes = runCli(['--dry-run']);
+  assert.equal(dryTextRes.status, 0);
+  assert.equal(
+    dryTextRes.stdout.trim(),
+    `${process.platform === 'win32' ? 'npx.cmd' : 'npx'} -y mcp-remote ${DEFAULT_ENDPOINT}`,
+  );
+});
+
+test('15 tool names in CLI and README.md match D:\\3ta\\3TA\\backend\\api\\mcp.ts 100%', () => {
+  assert.ok(
+    existsSync(BACKEND_MCP_PATH),
+    `Expected backend source of truth at ${BACKEND_MCP_PATH}`,
+  );
+
+  const backendTools = extractBackendToolNames(readFileSync(BACKEND_MCP_PATH, 'utf8'));
+  assert.equal(backendTools.length, 15, `Expected 15 backend tools, found ${backendTools.length}`);
+
+  const cliRes = runCli(['--tools', '--json']);
+  assert.equal(cliRes.status, 0);
+  const cliTools = JSON.parse(cliRes.stdout).tools.map((t) => t.name);
+  assert.equal(cliTools.length, 15);
+  assert.deepEqual([...cliTools].sort(), [...backendTools].sort());
+
+  const readme = readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
+  const readmeTools = extractReadmeToolNames(readme);
+  assert.equal(readmeTools.length, 15);
+  assert.deepEqual([...readmeTools].sort(), [...backendTools].sort());
+});
+
+test('README.md, manifests, and packaged files satisfy content, schema, and safety guardrails', () => {
+  const readme = readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
+  assert.match(readme, /3TA Luxury Hotel MCP Server/);
+  assert.match(readme, /npx -y 3ta-mcp/);
+  assert.match(readme, /2,399/);
+  assert.match(readme, /951/);
+  assert.ok(
+    readme.indexOf('## Quick Specs') < readme.indexOf('## Tools (15)') &&
+      readme.indexOf('## Tools (15)') < readme.indexOf('## Multilingual Overview'),
+    'Quick Specs and Tools (15) must appear before Multilingual Overview',
+  );
+
+  const serverJson = JSON.parse(readFileSync(path.join(REPO_ROOT, 'server.json'), 'utf8'));
+  assert.equal(serverJson.name, 'info.3ta/hotels');
+  assert.ok(serverJson.description.length <= 100, 'server.json description must stay <= 100 chars per MCP Registry schema');
+  assert.match(serverJson.description, /2,399/);
+  assert.equal(serverJson.remotes[0].url, DEFAULT_ENDPOINT);
+
+  const grokPlugin = JSON.parse(readFileSync(path.join(REPO_ROOT, '.grok-plugin', 'plugin.json'), 'utf8'));
+  assert.equal(grokPlugin.name, '3ta');
+  assert.match(grokPlugin.description, /2,399/);
+
+  const mcpJson = JSON.parse(readFileSync(path.join(REPO_ROOT, '.mcp.json'), 'utf8'));
+  assert.equal(mcpJson.mcpServers['3ta'].url, DEFAULT_ENDPOINT);
+
+  const filesToCheck = [
+    'package.json',
+    'bin/3ta-mcp.mjs',
+    'README.md',
+    'LICENSE',
+    'SKILL.md',
+    'skills/3ta-luxury-hotels/SKILL.md',
+    'server.json',
+    '.grok-plugin/plugin.json',
+  ];
+
+  for (const rel of filesToCheck) {
+    const content = readFileSync(path.join(REPO_ROOT, rel), 'utf8');
+    assert.ok(!content.includes('2,393'), `${rel} still contains outdated count 2,393`);
+    assert.ok(!content.includes('949'), `${rel} still contains outdated city count 949`);
+    assert.ok(!/AIU-[A-Z0-9]+/.test(content), `${rel} must never expose internal AIU- room codes`);
+    assert.ok(!/3ta_(at|rt|pt)_[A-Za-z0-9]+/.test(content), `${rel} must never contain bearer/refresh tokens`);
+    assert.ok(!/\bweather\b/i.test(content), `${rel} must not include weather features`);
+  }
+});

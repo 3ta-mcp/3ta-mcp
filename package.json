@@ -1,0 +1,53 @@
+{
+  "name": "3ta-mcp",
+  "version": "1.0.0",
+  "description": "3TA Luxury Hotel MCP Server (https://api.3ta.info/mcp) — 2,399 curated luxury hotels with 10-group VIP privileges, 245 MICHELIN hotel restaurants, and private jet charters & empty legs for Claude, ChatGPT, Cursor & VS Code.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "3TA Tourism Management Limited",
+    "url": "https://3ta.info"
+  },
+  "homepage": "https://3ta.info/ai/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/3ta-mcp/3ta-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/3ta-mcp/3ta-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "3ta-mcp": "./bin/3ta-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "luxury-hotel-mcp",
+    "luxury-hotels",
+    "hotel-booking",
+    "hotel-mcp",
+    "travel-mcp",
+    "private-jet-mcp",
+    "empty-legs",
+    "sabre-gds",
+    "claude-mcp",
+    "cursor-mcp",
+    "chatgpt-mcp",
+    "3ta"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
