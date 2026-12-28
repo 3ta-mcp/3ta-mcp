@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "3ta": {
+      "url": "https://api.3ta.info/mcp"
+    }
+  }
+}

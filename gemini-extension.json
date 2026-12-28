@@ -1,0 +1,15 @@
+{
+  "name": "3ta",
+  "version": "1.0.0",
+  "description": "Search and book 2,399 curated global ultra-luxury hotels with live Sabre GDS rates, 3TA Privileges, stackable loyalty + 3 COIN rewards, and 3TA Private Aviation charters & empty legs via 15 MCP tools (Zero Card Data in AI).",
+  "contextFileName": "SKILL.md",
+  "mcpServers": {
+    "3ta": {
+      "httpUrl": "https://api.3ta.info/mcp",
+      "description": "3TA Luxury Hotels & Private Aviation remote MCP server (Streamable HTTP + OAuth 2.0, 15 tools, Zero Card Data in AI).",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

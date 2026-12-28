@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "3ta",
+  "displayName": "3TA",
+  "version": "1.0.0",
+  "description": "Search 2,399 luxury hotels with live Sabre rates, 3TA Privileges, 3 COIN rewards & private aviation via 15 MCP tools (Zero Card Data in AI).",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Search ultra-luxury hotels in Tokyo for 2 adults next month with 3TA Privileges",
+    "Get live Sabre GDS room offers and 3 COIN estimates for Aman Tokyo",
+    "Find private jet empty-leg flights or charter options from London to Geneva"
+  ],
+  "author": {
+    "name": "3TA Tourism Management Limited",
+    "url": "https://3ta.info"
+  },
+  "homepage": "https://3ta.info/ai/",
+  "repository": "https://github.com/3ta-mcp/3ta-mcp",
+  "license": "MIT",
+  "keywords": [
+    "3ta",
+    "luxury-hotels",
+    "travel",
+    "sabre",
+    "private-aviation",
+    "mcp"
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-name: 3ta-luxury-hotels-and-jets
+name: 3ta-luxury-hotels
 description: Search and book 2,399 curated global ultra-luxury hotels with 3TA Privileges, live Sabre GDS rates, loyalty stacking + 3 COIN rewards, and search/inquire on 3TA Private Aviation via the remote MCP server at https://api.3ta.info/mcp.
 ---
 

@@ -355,6 +355,10 @@ test('README.md, manifests, and packaged files satisfy content, schema, and safe
   assert.match(readme, /2,399/);
   assert.match(readme, /951/);
   assert.ok(
+    readme.includes('v=6b329e6310df6399f9af08660c14a039b4ad4a231c567c1c63ccb96f'),
+    'README.md must preserve the M8ven Verified Publisher badge token',
+  );
+  assert.ok(
     readme.indexOf('## Quick Specs') < readme.indexOf('## Tools (15)') &&
       readme.indexOf('## Tools (15)') < readme.indexOf('## Multilingual Overview'),
     'Quick Specs and Tools (15) must appear before Multilingual Overview',
@@ -382,6 +386,9 @@ test('README.md, manifests, and packaged files satisfy content, schema, and safe
     'skills/3ta-luxury-hotels/SKILL.md',
     'server.json',
     '.grok-plugin/plugin.json',
+    'gemini-extension.json',
+    '.antigravity-plugin/plugin.json',
+    'mcp_config.json',
   ];
 
   for (const rel of filesToCheck) {
@@ -392,4 +399,98 @@ test('README.md, manifests, and packaged files satisfy content, schema, and safe
     assert.ok(!/3ta_(at|rt|pt)_[A-Za-z0-9]+/.test(content), `${rel} must never contain bearer/refresh tokens`);
     assert.ok(!/\bweather\b/i.test(content), `${rel} must not include weather features`);
   }
+});
+
+test('Gemini CLI extension and Antigravity plugin manifests are valid, aligned, and coexist with Grok/.mcp.json', () => {
+  // 1. Google Gemini CLI Extension manifest (gemini-extension.json)
+  const geminiExt = JSON.parse(readFileSync(path.join(REPO_ROOT, 'gemini-extension.json'), 'utf8'));
+  assert.equal(geminiExt.name, '3ta');
+  assert.match(geminiExt.name, /^[a-z0-9-]+$/);
+  assert.equal(geminiExt.version, PKG.version);
+  assert.match(geminiExt.description, /2,399/);
+  assert.match(geminiExt.description, /\b15\b/);
+  assert.match(geminiExt.description, /Zero Card Data in AI/);
+  assert.equal(geminiExt.contextFileName, 'SKILL.md');
+  assert.ok(existsSync(path.join(REPO_ROOT, geminiExt.contextFileName)), 'gemini-extension.json contextFileName must exist');
+  assert.equal(geminiExt.mcpServers['3ta'].httpUrl, DEFAULT_ENDPOINT);
+  assert.equal(geminiExt.mcpServers['3ta'].oauth?.enabled, true);
+  assert.equal(geminiExt.mcpServers['3ta'].trust, undefined, 'Gemini CLI extensions must not declare trust');
+
+  // 2. Google Antigravity Plugin manifest (.antigravity-plugin/plugin.json)
+  const agyPlugin = JSON.parse(
+    readFileSync(path.join(REPO_ROOT, '.antigravity-plugin', 'plugin.json'), 'utf8'),
+  );
+  const allowedAgyKeys = new Set([
+    '$schema',
+    'name',
+    'displayName',
+    'description',
+    'version',
+    'disabled',
+    'logo',
+    'suggestedPrompts',
+    'skills',
+    'author',
+    'homepage',
+    'repository',
+    'license',
+    'keywords',
+    'extensions',
+  ]);
+  for (const key of Object.keys(agyPlugin)) {
+    assert.ok(allowedAgyKeys.has(key), `Unexpected key "${key}" in .antigravity-plugin/plugin.json`);
+  }
+  assert.equal(agyPlugin.$schema, 'https://antigravity.google/schemas/v1/plugin.json');
+  assert.equal(agyPlugin.name, '3ta');
+  assert.match(agyPlugin.name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+  assert.equal(agyPlugin.displayName, '3TA');
+  assert.equal(agyPlugin.version, PKG.version);
+  assert.match(agyPlugin.description, /2,399/);
+  assert.match(agyPlugin.description, /\b15\b/);
+  assert.match(agyPlugin.description, /Zero Card Data in AI/);
+  assert.equal(agyPlugin.logo, 'assets/logo.png');
+  const logoBytes = readFileSync(path.join(REPO_ROOT, agyPlugin.logo));
+  assert.deepEqual(
+    logoBytes.subarray(0, 8),
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    'Antigravity plugin logo must be a valid PNG file',
+  );
+  assert.ok(
+    Array.isArray(agyPlugin.suggestedPrompts) &&
+      agyPlugin.suggestedPrompts.length >= 1 &&
+      agyPlugin.suggestedPrompts.length <= 3 &&
+      agyPlugin.suggestedPrompts.every((p) => typeof p === 'string' && p.trim().length > 0),
+    'suggestedPrompts must have 1 to 3 non-empty strings',
+  );
+  assert.deepEqual(agyPlugin.author, {
+    name: '3TA Tourism Management Limited',
+    url: 'https://3ta.info',
+  });
+  assert.equal(agyPlugin.homepage, 'https://3ta.info/ai/');
+  assert.equal(agyPlugin.repository, 'https://github.com/3ta-mcp/3ta-mcp');
+  assert.equal(agyPlugin.license, 'MIT');
+  assert.ok(Array.isArray(agyPlugin.keywords) && agyPlugin.keywords.length > 0);
+
+  // 3. Antigravity MCP config (mcp_config.json)
+  const agyMcp = JSON.parse(readFileSync(path.join(REPO_ROOT, 'mcp_config.json'), 'utf8'));
+  assert.equal(agyMcp.mcpServers['3ta'].url, DEFAULT_ENDPOINT);
+
+  // 4. Skill frontmatter name matches parent folder for Antigravity validation
+  const skillRaw = readFileSync(path.join(REPO_ROOT, 'skills', '3ta-luxury-hotels', 'SKILL.md'), 'utf8');
+  const frontmatter = skillRaw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? '';
+  assert.equal(frontmatter.match(/^name:\s*([^\r\n]+)$/m)?.[1].trim(), '3ta-luxury-hotels');
+  const skillDesc = frontmatter.match(/^description:\s*([^\r\n]+)$/m)?.[1].trim() ?? '';
+  assert.ok(skillDesc.length > 0 && skillDesc.length <= 1024, 'Skill description must be 1..1024 chars');
+
+  // 5. Existing Grok plugin and .mcp.json remain intact and aligned
+  const grokPlugin = JSON.parse(readFileSync(path.join(REPO_ROOT, '.grok-plugin', 'plugin.json'), 'utf8'));
+  assert.equal(grokPlugin.name, '3ta');
+  assert.equal(grokPlugin.version, PKG.version);
+  assert.equal(grokPlugin.repository, 'https://github.com/3ta-mcp/3ta-mcp');
+  assert.equal(grokPlugin.license, 'MIT');
+  assert.equal(grokPlugin.logo, 'assets/logo.png');
+
+  const mcpJson = JSON.parse(readFileSync(path.join(REPO_ROOT, '.mcp.json'), 'utf8'));
+  assert.equal(mcpJson.mcpServers['3ta'].type, 'http');
+  assert.equal(mcpJson.mcpServers['3ta'].url, DEFAULT_ENDPOINT);
 });
