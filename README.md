@@ -19,6 +19,8 @@
     <a href="https://3ta.info/zh/"><img src="https://img.shields.io/badge/Languages-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-555555?style=flat-square" alt="EN | ZH | JA | KO" /></a>
   </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/3ta-mcp-3ta-mcp-vmyxm9?v=6b329e6310df6399f9af08660c14a039b4ad4a231c567c1c63ccb96f)](https://m8ven.ai/mcp/3ta-mcp-3ta-mcp-vmyxm9?s=readme)
+
   <p>
     <a href="#quick-specs">Quick Specs</a> ·
     <a href="#tools-15">Tools (15)</a> ·
